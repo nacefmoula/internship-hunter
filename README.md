@@ -4,13 +4,11 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-A semi-automated pipeline that **discovers, deduplicates, filters, ranks, and
-drafts applications** for summer-2026 DevOps / Cloud / SRE internships
-(Tunisia on-site, or remote) — from eight job sources into one reviewed
-shortlist.
+Eight job sources in, one ranked shortlist out, with a draft cover letter for each offer worth a try.
 
-> Design principle: the system **surfaces and drafts**; the human reviews and
-> clicks. It never auto-submits an application.
+I wrote it for my own search for a summer 2026 internship in DevOps and cloud. The profile is a YAML file that you can adapt to another field or season.
+
+> It finds and drafts. You read, decide and send: it never applies on its own.
 
 `Python 3.11+` · `async httpx` · `SQLite` · `pydantic` · `typer` · **82 tests, all offline · `ruff` clean**
 
@@ -18,12 +16,7 @@ shortlist.
 
 ## Why this exists
 
-Internship hunting is a high-volume, low-signal grind: the same role is
-cross-posted across boards, 90% of listings are irrelevant, and tailoring an
-application to each one is slow. This tool turns that into a daily 30-second
-review: it pulls every source, drops anything that isn't a real internship
-match, ranks the rest against a YAML profile, and drafts a tailored cover
-letter + interview prep — in English or French depending on the source.
+The same offer is posted on several sites, most offers do not fit, and writing a letter for each one takes an evening. This tool reads every source, drops what is not a real internship, ranks the rest against your profile and drafts a letter with interview notes, in English or French depending on the source.
 
 ## Pipeline
 
@@ -42,8 +35,6 @@ hunter daily --no-input   # unattended (cron/systemd): fetch + score + print
 ```
 
 ## Engineering highlights
-
-These are the parts I'd point a reviewer at:
 
 - **Pluggable source registry.** Eight adapters (RemoteOK, Remotive, We Work
   Remotely, Himalayas, Hacker News "Who is hiring", Keejob, EmploiTunisie,
@@ -188,4 +179,4 @@ ruff check .
 
 ## License
 
-MIT — personal project, free to read and reuse.
+[MIT](LICENSE), free to read and reuse.
